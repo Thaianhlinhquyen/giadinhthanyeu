@@ -1,0 +1,245 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tình Yêu Gia Đình</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    overflow-x:hidden;
+    background:#f8f9fa;
+}
+
+/* Header */
+header{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),
+    url("https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1600");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:1.4rem;
+    max-width:700px;
+}
+
+/* Slideshow */
+.slider{
+    width:90%;
+    max-width:900px;
+    margin:50px auto;
+    overflow:hidden;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+.slides{
+    display:flex;
+    width:300%;
+    animation:slide 12s infinite;
+}
+
+.slides img{
+    width:100%;
+}
+
+@keyframes slide{
+    0%,30%{transform:translateX(0);}
+    33%,63%{transform:translateX(-33.33%);}
+    66%,100%{transform:translateX(-66.66%);}
+}
+
+/* Cards */
+.section{
+    padding:60px 10%;
+}
+
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    gap:25px;
+    justify-content:center;
+}
+
+.card{
+    background:white;
+    width:300px;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card h3{
+    color:#ff4d6d;
+    margin-bottom:10px;
+}
+
+/* Quote */
+.quote{
+    background:#ff4d6d;
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+    font-size:1.8rem;
+}
+
+/* Hearts */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    color:red;
+    font-size:20px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+}
+
+/* Music button */
+.music-btn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    border:none;
+    background:#ff4d6d;
+    color:white;
+    padding:12px 18px;
+    border-radius:50px;
+    cursor:pointer;
+    z-index:1000;
+}
+
+/* Footer */
+footer{
+    text-align:center;
+    padding:20px;
+    background:#222;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<button class="music-btn" onclick="toggleMusic()">
+🎵 Nhạc
+</button>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<header>
+    <div class="hero">
+        <h1>❤️ Tình Yêu Gia Đình ❤️</h1>
+        <p>
+            Gia đình là nơi chứa đựng yêu thương,
+            sự sẻ chia và những khoảnh khắc quý giá nhất.
+        </p>
+    </div>
+</header>
+
+<div class="slider">
+    <div class="slides">
+        <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1200">
+        <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=1200">
+        <img src="https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=1200">
+    </div>
+</div>
+
+<section class="section">
+    <div class="cards">
+        <div class="card">
+            <h3>👨‍👩‍👧‍👦 Yêu Thương</h3>
+            <p>Gia đình luôn dành cho ta tình yêu vô điều kiện.</p>
+        </div>
+
+        <div class="card">
+            <h3>🤝 Chia Sẻ</h3>
+            <p>Mọi niềm vui và nỗi buồn đều được sẻ chia.</p>
+        </div>
+
+        <div class="card">
+            <h3>🏡 Bình Yên</h3>
+            <p>Gia đình là nơi để trở về sau mọi giông bão.</p>
+        </div>
+    </div>
+</section>
+
+<div class="quote">
+    "Gia đình là món quà quý giá nhất mà cuộc sống ban tặng."
+</div>
+
+<footer>
+    © 2026 - Website Tình Yêu Gia Đình
+</footer>
+
+<script>
+// Nhạc nền
+const music = document.getElementById("music");
+
+function toggleMusic(){
+    if(music.paused){
+        music.play();
+    }else{
+        music.pause();
+    }
+}
+
+// Trái tim bay
+function createHeart(){
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (15 + Math.random()*25) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+}
+
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
+```
